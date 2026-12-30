@@ -1,32 +1,46 @@
 
- // 1. Typed.js
+ 
+// 1. Typed.js
 new Typed("#typing", {
     strings: ["Welcome to Canteen!", "Enjoy Fresh Food!"],
-    typeSpeed: 50,
+    typeSpeed: 100,
     loop: true
 });
 
 // 2. Particles.js
 particlesJS("particles-js", {
     particles: {
-        number: { value: 25 },
+        number: { value: 8 },
         color: { value: "#ffffff" },
-        size: { value: 3 },
-        move: { enable: true }
+        size: { value: 2 },
+        move: { enable: true, speed: 1 },
+        line_linked: { enable: false }
     }
 });
 
 // 3. Vanilla Tilt.js
-VanillaTilt.init(document.querySelectorAll("[data-tilt]"));
+VanillaTilt.init(document.querySelectorAll("[data-tilt]"), {
+    max: 2,
+    speed: 200
+});
 
 // 4. GSAP
-gsap.from("#heading", { opacity: 0, duration: 1 });
+gsap.from("#heading", {
+    opacity: 0,
+    duration: 0.5
+});
 
 // 5. AOS
-AOS.init();
+AOS.init({
+    duration: 300,
+    once: true
+});
 
 // 6. ScrollReveal
-ScrollReveal().reveal(".food-card");
+ScrollReveal().reveal(".food-card", {
+    duration: 300,
+    distance: "5px"
+});
 
 // 7. CountUp
 let orders = 0;
@@ -36,7 +50,7 @@ let counter = new countUp.CountUp("orders", 0);
 anime({
     targets: ".welcome h2",
     opacity: [0, 1],
-    duration: 1000
+    duration: 500
 });
 
 // Shopping Cart
